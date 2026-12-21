@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RKNPRO — Fikirden Ürüne, Üründen Markaya</title>
+  <meta name="description" content="RKNPRO Bilişim Teknolojileri Tic. Ltd. Şti. — Teknoloji danışmanlığı, uçtan uca ürün geliştirme, marka inşası ve özgün donanım/yazılım ürünleri." />
+  <meta name="theme-color" content="#06080a" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="glow glow-1"></div>
+    <div class="glow glow-2"></div>
+    <div class="grid-overlay"></div>
+  </div>
+
+  <header class="site-header" id="header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="RKNPRO Ana Sayfa">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="24" height="24" fill="none">
+            <rect x="2" y="2" width="28" height="28" rx="6" stroke="currentColor" stroke-width="1.8" />
+            <path d="M10 22V10h6.2a3.8 3.8 0 0 1 0 7.6H10m5.2 0L21 22" stroke="#22e0b8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </span>
+        <span class="brand-wordmark">RKNPRO<span class="brand-dot">.</span></span>
+      </a>
+
+      <nav class="nav" id="main-nav" aria-label="Ana Navigasyon">
+        <a href="#services" data-i18n="nav.services">Hizmetler</a>
+        <a href="#brands" data-i18n="nav.brands">Markalar &amp; Ürünler</a>
+        <a href="#process" data-i18n="nav.process">Süreç</a>
+        <a href="#about" data-i18n="nav.about">Hakkımızda</a>
+        <a href="#contact" class="nav-cta" data-i18n="nav.contact">İletişim</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="lang-switch" role="group" aria-label="Dil Seçimi">
+          <button type="button" class="lang-btn active" data-lang="tr" aria-pressed="true">TR</button>
+          <span class="lang-sep">/</span>
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+        <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Menüyü aç/kapat" aria-expanded="false">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-inner">
+        <div class="hero-content reveal">
+          <div class="eyebrow">
+            <span class="status-dot"></span>
+            <span data-i18n="hero.eyebrow">İSTANBUL · TEKNOLOJİ &amp; ÜRÜN STÜDYOSU</span>
+          </div>
+          <h1 class="hero-title" data-i18n="hero.title">
+            Fikirden ürüne,<br />üründen <span class="accent-text">markaya.</span>
+          </h1>
+          <p class="hero-subtitle" data-i18n="hero.subtitle">
+            RKNPRO, teknoloji danışmanlığı, gömülü sistem ve ürün geliştirme ile kendi bağımsız markalarını inşa eden yeni nesil bir teknoloji şirketidir.
+          </p>
+          <div class="hero-actions">
+            <a href="#brands" class="btn btn-primary" data-i18n="hero.ctaPrimary">Markalarımızı İncele</a>
+            <a href="#contact" class="btn btn-secondary" data-i18n="hero.ctaSecondary">Projenizi Konuşalım</a>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal" aria-hidden="true">
+          <div class="spec-card">
+            <div class="spec-card-header">
+              <span class="mono-label">RKNPRO // LAB</span>
+              <span class="badge-live">EST. 2021</span>
+            </div>
+            <div class="spec-metrics">
+              <div class="metric-row">
+                <span class="metric-key" data-i18n="hero.metric1Key">Odak Alanı</span>
+                <span class="metric-val" data-i18n="hero.metric1Val">Donanım · Yazılım · Marka</span>
+              </div>
+              <div class="metric-row">
+                <span class="metric-key" data-i18n="hero.metric2Key">Amiral Markası</span>
+                <span class="metric-val accent-text">TripMate®</span>
+              </div>
+              <div class="metric-row">
+                <span class="metric-key" data-i18n="hero.metric3Key">Tescilli Sistem</span>
+                <span class="metric-val">TMOS Platform</span>
+              </div>
+              <div class="metric-row">
+                <span class="metric-key" data-i18n="hero.metric4Key">Merkez</span>
+                <span class="metric-val">Maltepe / İstanbul</span>
+              </div>
+            </div>
+            <div class="spec-wave">
+              <svg viewBox="0 0 360 72" width="100%" height="72" fill="none">
+                <path d="M0 54 C45 54 65 18 110 24 C155 30 175 62 220 40 C265 18 300 10 360 22" stroke="#22e0b8" stroke-width="2" />
+                <path d="M0 54 C45 54 65 18 110 24 C155 30 175 62 220 40 C265 18 300 10 360 22 V72 H0 Z" fill="url(#waveGrad)" opacity="0.25" />
+                <defs>
+                  <linearGradient id="waveGrad" x1="0" y1="0" x2="0" y2="72" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#22e0b8" />
+                    <stop offset="1" stop-color="#22e0b8" stop-opacity="0" />
+                  </linearGradient>
+                </defs>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pillars / Stats Strip -->
+    <section class="stats-strip" aria-label="Öne Çıkanlar">
+      <div class="container stats-grid">
+        <div class="stat-item reveal">
+          <span class="stat-number">2021</span>
+          <span class="stat-label" data-i18n="stats.founded">Kuruluş Yılı</span>
+        </div>
+        <div class="stat-item reveal">
+          <span class="stat-number">360°</span>
+          <span class="stat-label" data-i18n="stats.cycle">Fikirden Pazara Süreç</span>
+        </div>
+        <div class="stat-item reveal">
+          <span class="stat-number">TMOS</span>
+          <span class="stat-label" data-i18n="stats.os">Özgün İşletim Sistemi</span>
+        </div>
+        <div class="stat-item reveal">
+          <span class="stat-number">TR · EU</span>
+          <span class="stat-label" data-i18n="stats.market">Ürün &amp; Marka Odağı</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="section" id="services">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="mono-index">01 / <span data-i18n="services.kicker">HİZMETLER</span></span>
+          <h2 class="section-title" data-i18n="services.title">Uçtan uca teknoloji ve ürün mühendisliği</h2>
+          <p class="section-desc" data-i18n="services.desc">
+            İşletmelerin ve girişimlerin karmaşık teknik fikirlerini sürdürülebilir, ölçeklenebilir ve pazara hazır ürünlere dönüştürüyoruz.
+          </p>
+        </div>
+
+        <div class="cards-grid three-col">
+          <article class="service-card reveal">
+            <div class="card-top">
+              <span class="card-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7">
+                  <circle cx="12" cy="12" r="3" />
+                  <path d="M12 2v3m0 14v3M2 12h3m14 0h3m-3.6-7.4-2.1 2.1M7.7 16.3l-2.1 2.1m0-12.8 2.1 2.1m8.6 8.6 2.1 2.1" />
+                </svg>
+              </span>
+              <span class="mono-tag">01</span>
+            </div>
+            <h3 data-i18n="services.s1Title">Teknoloji Danışmanlığı</h3>
+            <p data-i18n="services.s1Desc">
+              Doğru donanım ve yazılım mimarisinin belirlenmesi, teknik fizibilite analizleri, tedarik zinciri ve AR-GE yol haritası oluşturma.
+            </p>
+            <ul class="feature-list">
+              <li data-i18n="services.s1f1">Mimari &amp; sistem seçimi</li>
+              <li data-i18n="services.s1f2">Gömülü sistem stratejisi</li>
+              <li data-i18n="services.s1f3">Üretim &amp; kalite süreçleri</li>
+            </ul>
+          </article>
+
+          <article class="service-card reveal">
+            <div class="card-top">
+              <span class="card-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7">
+                  <rect x="4" y="4" width="16" height="16" rx="2" />
+                  <rect x="9" y="9" width="6" height="6" />
+                  <path d="M9 1v3m6-3v3M9 20v3m6-3v3M1 9h3m-3 6h3m17-6h3m-3 6h3" />
+                </svg>
+              </span>
+              <span class="mono-tag">02</span>
+            </div>
+            <h3 data-i18n="services.s2Title">Ürün Geliştirme</h3>
+            <p data-i18n="services.s2Desc">
+              Prototiplemeden seri üretime kadar özel firmware, arayüz (UI/UX), kullanıcı deneyimi ve donanım entegrasyonu geliştirme.
+            </p>
+            <ul class="feature-list">
+              <li data-i18n="services.s2f1">Özel firmware &amp; OS geliştirme</li>
+              <li data-i18n="services.s2f2">Endüstriyel arayüz tasarımı</li>
+              <li data-i18n="services.s2f3">OTA &amp; satış sonrası altyapı</li>
+            </ul>
+          </article>
+
+          <article class="service-card reveal">
+            <div class="card-top">
+              <span class="card-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7">
+                  <path d="M12 2 2 7l10 5 10-5-10-5Z" />
+                  <path d="m2 17 10 5 10-5M2 12l10 5 10-5" />
+                </svg>
+              </span>
+              <span class="mono-tag">03</span>
+            </div>
+            <h3 data-i18n="services.s3Title">Marka İnşası</h3>
+            <p data-i18n="services.s3Desc">
+              Ürünün pazara konumlandırılması, dijital mağaza ve e-ticaret operasyonları, görsel kimlik ve sürdürülebilir büyüme yönetimi.
+            </p>
+            <ul class="feature-list">
+              <li data-i18n="services.s3f1">Marka stratejisi &amp; kimlik</li>
+              <li data-i18n="services.s3f2">E-ticaret &amp; pazaryeri kurgusu</li>
+              <li data-i18n="services.s3f3">Müşteri desteği &amp; ekosistem</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Brands & Products Section -->
+    <section class="section section-alt" id="brands">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="mono-index">02 / <span data-i18n="brands.kicker">MARKALAR &amp; ÜRÜNLER</span></span>
+          <h2 class="section-title" data-i18n="brands.title">Kendi geliştirdiğimiz markalar</h2>
+          <p class="section-desc" data-i18n="brands.desc">
+            Sadece danışmanlık vermiyoruz; mühendislik ve tasarım standartlarımızı doğrudan kendi ürün ailelerimizde hayata geçiriyoruz.
+          </p>
+        </div>
+
+        <div class="showcase-grid">
+          <!-- Featured Brand: TripMate -->
+          <article class="showcase-card showcase-featured reveal">
+            <div class="showcase-meta">
+              <span class="pill pill-accent" data-i18n="brands.tripmateTag">AMİRAL MARKASI · DONANIM</span>
+              <span class="mono-tag">tripmate.com.tr</span>
+            </div>
+            <h3 class="showcase-title">TripMate<span class="brand-dot">.</span></h3>
+            <p class="showcase-desc" data-i18n="brands.tripmateDesc">
+              Motosiklet sürücüleri için geliştirilmiş kablosuz Apple CarPlay ve Android Auto destekli, IP67 dayanımlı akıllı multimedya ve navigasyon ekranları. Özgün TMOS işletim sistemi ve ileri sürüş güvenlik özellikleriyle.
+            </p>
+            <div class="chip-group">
+              <span class="chip">Ride Play Basic</span>
+              <span class="chip">Ride Play Elite</span>
+              <span class="chip">Ride Play M-Link (BMW)</span>
+              <span class="chip">TMOS</span>
+              <span class="chip">BSD / TPMS</span>
+            </div>
+            <div class="showcase-actions">
+              <a href="https://tripmate.com.tr" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" data-i18n="brands.visitSite">Web Sitesine Git →</a>
+              <button type="button" class="btn btn-ghost btn-sm" data-modal="tripmate" data-i18n="brands.viewDetails">Detayları Gör</button>
+            </div>
+          </article>
+
+          <!-- Brand 2: Rakun Bilişim / Otomotiv & Teknoloji Aksesuarları -->
+          <article class="showcase-card reveal">
+            <div class="showcase-meta">
+              <span class="pill" data-i18n="brands.ecomTag">E-TİCARET &amp; AKSESUAR</span>
+              <span class="mono-tag">RAKUN BİLİŞİM</span>
+            </div>
+            <h3 class="showcase-title" data-i18n="brands.ecomTitle">Otomotiv &amp; Teknoloji Çözümleri</h3>
+            <p class="showcase-desc" data-i18n="brands.ecomDesc">
+              Elektrikli araçlara özel yerli üretim lift takozları, tamamlayıcı donanım aparatları ve günlük teknoloji kullanımını kolaylaştıran pratik ürünlerin doğrudan pazara sunumu.
+            </p>
+            <div class="chip-group">
+              <span class="chip" data-i18n="brands.ecomChip1">EV Lift Pad Setleri</span>
+              <span class="chip" data-i18n="brands.ecomChip2">Yerli Üretim</span>
+              <span class="chip" data-i18n="brands.ecomChip3">Pazaryeri Operasyonu</span>
+            </div>
+            <div class="showcase-actions">
+              <button type="button" class="btn btn-ghost btn-sm" data-modal="ecommerce" data-i18n="brands.viewDetails">Detayları Gör</button>
+            </div>
+          </article>
+
+          <!-- Brand 3: TMOS & Embedded Platform -->
+          <article class="showcase-card reveal">
+            <div class="showcase-meta">
+              <span class="pill" data-i18n="brands.tmosTag">YAZILIM &amp; PLATFORM</span>
+              <span class="mono-tag">TMOS ENGINE</span>
+            </div>
+            <h3 class="showcase-title" data-i18n="brands.tmosTitle">TMOS &amp; Gömülü Altyapı</h3>
+            <p class="showcase-desc" data-i18n="brands.tmosDesc">
+              Güneş altında yüksek okunabilirlik, hızlı açılış, kablosuz bağlantı kararlılığı ve sürücü odaklı ergonomi için özel olarak tasarlanmış gömülü işletim sistemi ve arayüz ekosistemi.
+            </p>
+            <div class="chip-group">
+              <span class="chip">Linux / Embedded</span>
+              <span class="chip">UI Framework</span>
+              <span class="chip">CAN / OBD Telemetry</span>
+            </div>
+            <div class="showcase-actions">
+              <button type="button" class="btn btn-ghost btn-sm" data-modal="tmos" data-i18n="brands.viewDetails">Detayları Gör</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Process Section -->
+    <section class="section" id="process">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="mono-index">03 / <span data-i18n="process.kicker">ÇALIŞMA MODELİ</span></span>
+          <h2 class="section-title" data-i18n="process.title">Fikirden pazara dört net adım</h2>
+        </div>
+
+        <div class="process-grid">
+          <div class="process-step reveal">
+            <span class="step-num">01</span>
+            <h3 data-i18n="process.p1Title">Keşif &amp; Strateji</h3>
+            <p data-i18n="process.p1Desc">Hedef kullanıcıyı, teknik sınırları ve pazar fırsatını netleştirip uygulanabilir bir ürün yol haritası çıkarıyoruz.</p>
+          </div>
+          <div class="process-step reveal">
+            <span class="step-num">02</span>
+            <h3 data-i18n="process.p2Title">Prototip &amp; Mühendislik</h3>
+            <p data-i18n="process.p2Desc">Donanım, firmware ve kullanıcı arayüzü bileşenlerini hızlı iterasyonlarla test edilebilir hale getiriyoruz.</p>
+          </div>
+          <div class="process-step reveal">
+            <span class="step-num">03</span>
+            <h3 data-i18n="process.p3Title">Ürünleştirme &amp; Test</h3>
+            <p data-i18n="process.p3Desc">Saha testleri, dayanıklılık doğrulaması ve üretim standartlarıyla ürünü seri kullanıma hazırlıyoruz.</p>
+          </div>
+          <div class="process-step reveal">
+            <span class="step-num">04</span>
+            <h3 data-i18n="process.p4Title">Marka &amp; Büyüme</h3>
+            <p data-i18n="process.p4Desc">Lansman, e-ticaret, dokümantasyon ve sürekli yazılım güncellemeleriyle yaşayan bir marka oluşturuyoruz.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="section section-alt" id="about">
+      <div class="container about-grid">
+        <div class="about-left reveal">
+          <span class="mono-index">04 / <span data-i18n="about.kicker">HAKKIMIZDA</span></span>
+          <h2 class="section-title" data-i18n="about.title">Bağımsız, çevik ve ürün odaklı teknoloji şirketi</h2>
+        </div>
+        <div class="about-right reveal">
+          <p class="about-lead" data-i18n="about.lead">
+            2021 yılında İstanbul’da kurulan RKNPRO Bilişim Teknolojileri Tic. Ltd. Şti., fikir aşamasındaki projeleri gerçek dünyaya etki eden donanım, yazılım ve tüketici markalarına dönüştürür.
+          </p>
+          <p class="about-body" data-i18n="about.body">
+            Bireysel yaklaşımlarla bileşik çözümler üretiyor; danışmanlık verdiğimiz her projeye kendi ürünlerimizi geliştirirken edindiğimiz saha deneyimini, üretim disiplinini ve e-ticaret bakış açısını taşıyoruz.
+          </p>
+          <div class="company-card">
+            <div class="company-row">
+              <span class="metric-key" data-i18n="about.legalLabel">Ticari Unvan</span>
+              <span class="metric-val">RKNPRO Bilişim Teknolojileri Tic. Ltd. Şti.</span>
+            </div>
+            <div class="company-row">
+              <span class="metric-key" data-i18n="about.locationLabel">Konum</span>
+              <span class="metric-val">Maltepe / İstanbul, Türkiye</span>
+            </div>
+            <div class="company-row">
+              <span class="metric-key" data-i18n="about.yearLabel">Kuruluş</span>
+              <span class="metric-val">2021</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="mono-index">05 / <span data-i18n="contact.kicker">İLETİŞİM</span></span>
+          <h2 class="section-title" data-i18n="contact.title">Bir fikriniz mi var? Konuşalım.</h2>
+          <p class="section-desc" data-i18n="contact.desc">
+            Teknoloji danışmanlığı, ürün geliştirme ortaklığı veya markalarımız hakkında bilgi almak için bize doğrudan ulaşabilirsiniz.
+          </p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-info reveal">
+            <div class="info-block">
+              <span class="mono-label" data-i18n="contact.emailLabel">E-POSTA</span>
+              <div class="info-value-row">
+                <a href="mailto:info@rknpro.com" class="info-link">info@rknpro.com</a>
+                <button type="button" class="copy-btn" id="copy-email" data-copy="info@rknpro.com" data-i18n="contact.copy">Kopyala</button>
+              </div>
+            </div>
+            <div class="info-block">
+              <span class="mono-label" data-i18n="contact.phoneLabel">TELEFON</span>
+              <a href="tel:+905321598590" class="info-link">+90 532 159 85 90</a>
+            </div>
+            <div class="info-block">
+              <span class="mono-label" data-i18n="contact.addressLabel">ADRES</span>
+              <p class="info-text">
+                Esenkent Mah. Tahsinpaşa Sk. No:17/A<br />
+                Maltepe / İstanbul, Türkiye
+              </p>
+            </div>
+          </div>
+
+          <form class="contact-form reveal" id="contact-form" novalidate>
+            <div class="form-row">
+              <div class="field">
+                <label for="name" data-i18n="contact.nameLabel">Ad Soyad</label>
+                <input type="text" id="name" name="name" required placeholder="Adınız Soyadınız" data-i18n-placeholder="contact.namePlaceholder" />
+              </div>
+              <div class="field">
+                <label for="email" data-i18n="contact.formEmailLabel">E-posta</label>
+                <input type="email" id="email" name="email" required placeholder="ornek@sirket.com" data-i18n-placeholder="contact.emailPlaceholder" />
+              </div>
+            </div>
+            <div class="field">
+              <label for="topic" data-i18n="contact.topicLabel">Konu</label>
+              <select id="topic" name="topic">
+                <option value="consulting" data-i18n="contact.topic1">Teknoloji Danışmanlığı</option>
+                <option value="product" data-i18n="contact.topic2">Ürün Geliştirme &amp; Prototipleme</option>
+                <option value="brand" data-i18n="contact.topic3">Marka &amp; İş Birliği</option>
+                <option value="tripmate" data-i18n="contact.topic4">TripMate / Ürün Bilgisi</option>
+                <option value="other" data-i18n="contact.topic5">Diğer</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="message" data-i18n="contact.messageLabel">Mesajınız</label>
+              <textarea id="message" name="message" rows="4" required placeholder="Projeniz veya talebiniz hakkında kısaca bilgi verin..." data-i18n-placeholder="contact.messagePlaceholder"></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary btn-full" data-i18n="contact.submit">Mesaj Hazırla &amp; Gönder</button>
+            <p class="form-note" data-i18n="contact.formNote">Form gönderildiğinde varsayılan e-posta istemciniz mesajınız hazır şekilde açılır.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="brand-wordmark">RKNPRO<span class="brand-dot">.</span></span>
+        <p data-i18n="footer.copy">© 2026 RKNPRO Bilişim Teknolojileri Tic. Ltd. Şti. Tüm hakları saklıdır.</p>
+      </div>
+      <div class="footer-links">
+        <a href="#services" data-i18n="nav.services">Hizmetler</a>
+        <a href="#brands" data-i18n="nav.brands">Markalar &amp; Ürünler</a>
+        <a href="https://tripmate.com.tr" target="_blank" rel="noopener noreferrer">TripMate</a>
+        <a href="mailto:info@rknpro.com">info@rknpro.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Brand Detail Modal -->
+  <div class="modal-backdrop" id="detail-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-panel">
+      <button type="button" class="modal-close" id="modal-close" aria-label="Kapat">×</button>
+      <span class="pill pill-accent" id="modal-tag"></span>
+      <h3 class="modal-title" id="modal-title"></h3>
+      <p class="modal-desc" id="modal-desc"></p>
+      <ul class="feature-list modal-list" id="modal-list"></ul>
+      <div class="modal-actions" id="modal-actions"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
