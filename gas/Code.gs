@@ -16,7 +16,7 @@ const CONFIG = {
   // Bu betik bir Google Sheets içinden açıldıysa boş bırakabilirsiniz.
   SPREADSHEET_ID: '',
   SHEET_NAME: 'Mesajlar',
-  SITE_TITLE: 'RKNPRO — Fikirden Ürüne, Üründen Markaya'
+  SITE_TITLE: 'RKNPRO | Motosiklet ekranı, gömülü yazılım ve ürün geliştirme'
 };
 
 function doGet() {
@@ -24,7 +24,7 @@ function doGet() {
     .evaluate()
     .setTitle(CONFIG.SITE_TITLE)
     .addMetaTag('viewport', 'width=device-width, initial-scale=1.0')
-    .addMetaTag('theme-color', '#06080a')
+    .addMetaTag('theme-color', '#c9222a')
     .setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL);
 }
 

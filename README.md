@@ -1,19 +1,13 @@
 # RKNPRO Web Sitesi (`rknpro.com`)
 
-Modern, koyu ve minimalist teknoloji/donanım estetiğiyle sıfırdan hazırlanmış tek sayfalık kurumsal web sitesi.
+RKNPRO'nun tek sayfalık kurumsal sitesi. Renkler, mizanpajdaki rakun ve süreç bölümündeki kuyruk deseni RKN PRO logosundan gelir.
 
 ## Dosyalar
-- `index.html` — Sayfa yapısı ve Türkçe varsayılan içerik
-- `styles.css` — Tasarım sistemi, animasyonlar ve responsive stiller
-- `script.js` — TR/EN çoklu dil desteği, marka detay modalı, scroll-reveal ve iletişim formu
-- `README.md` — Önizleme ve yayınlama notları
-
-## Özellikler
-- **TR / EN Dil Değiştirici:** Anlık geçiş ve `localStorage` ile tercih hatırlama
-- **Hizmetler:** Teknoloji Danışmanlığı, Ürün Geliştirme, Marka İnşası
-- **Markalar & Ürünler Vitrini:** TripMate (Ride Play serisi), Otomotiv & Teknoloji Çözümleri ve TMOS platformu için detay modalı
-- **Süreç & Hakkımızda:** RKNPRO çalışma modeli ve kurumsal bilgiler
-- **İletişim:** Tek tıkla e-posta kopyalama, doğrudan `tel:` / `mailto:` bağlantıları ve e-posta istemcisini önceden doldurulmuş şekilde açan iletişim formu
+- `index.html`: Sayfa yapısı ve Türkçe metinler
+- `styles.css`: Renkler, tipografi ve mobil düzen
+- `script.js`: İngilizce metinler, dil seçimi, TMOS tema önizlemesi ve iletişim formu
+- `assets/`: Logo (SVG), TripMate ürün görselleri ve Archivo yazı tipi
+- `gas/`: Apps Script kopyası. Sitede bir şey değişince `python gas/build.py` ile yeniden üretilir
 
 ## Yerel Önizleme
 `index.html` dosyasını doğrudan tarayıcıda açabilir veya hafif bir yerel sunucu ile görüntüleyebilirsiniz:
