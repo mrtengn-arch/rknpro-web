@@ -110,6 +110,13 @@ dt { color: var(--text-2); font-size: 15px; }
 .lift ul { margin-top: 28px; max-width: 36em; }
 .lift li { border-color: var(--line); }
 
+/* GPU.com.tr */
+.gpu-inner { display: grid; grid-template-columns: 5fr 7fr; gap: 72px; align-items: center; padding-top: 0; }
+.gpu img { width: 100%; border-radius: 12px; }
+.gpu p { margin-top: 24px; }
+.gpu ul { margin-top: 28px; }
+.gpu li { padding-block: 10px; border-top: 1px solid var(--line); }
+
 /* Süreç: rakun kuyruğu */
 .process { margin-top: 56px; }
 .tail-h { width: 100%; height: clamp(56px, 7.2vw, 96px); }
@@ -176,14 +183,14 @@ form .btn { justify-self: start; }
   .facts dl { grid-template-columns: 1fr 1fr; }
   .facts dd { font-size: 18px; }
   .rows { margin-top: 36px; }
-  .rows article, .split-head, .lineup, .tmos-inner, .lift, .about, .contact-inner { grid-template-columns: minmax(0, 1fr); }
+  .rows article, .split-head, .lineup, .tmos-inner, .lift, .gpu-inner, .about, .contact-inner { grid-template-columns: minmax(0, 1fr); }
   .split-head { gap: 20px; }
   .lineup { margin-top: 48px; gap: 48px; }
   .lineup article { display: block; }
   .p-elite .shot img { width: 92%; }
   .p-basic .shot img { width: 72%; }
   .tmos-inner { padding-block: 72px; gap: 40px; }
-  .lift, .about, .contact-inner { gap: 32px; }
+  .lift, .gpu-inner, .about, .contact-inner { gap: 32px; }
   .contact-inner { padding-block: 72px; }
   .process { display: grid; grid-template-columns: 40px 1fr; gap: 24px; margin-top: 36px; }
   .tail-h { display: none; }
