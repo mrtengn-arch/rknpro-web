@@ -83,7 +83,7 @@ dt { color: var(--text-2); font-size: 15px; }
 .split-head { display: grid; grid-template-columns: 7fr 5fr; gap: 48px; align-items: end; }
 .link { display: inline-block; margin-top: 16px; font-weight: 600; color: #a5161e; text-decoration-thickness: 2px; }
 .link:hover { color: var(--black); }
-.lineup { display: grid; grid-template-columns: 4.8fr 4.2fr 3.4fr; column-gap: 40px; margin-top: 72px; }
+.lineup { display: grid; grid-template-columns: 7fr 5fr; column-gap: 64px; margin-top: 72px; }
 .lineup article { display: grid; grid-row: span 3; grid-template-rows: subgrid; }
 .shot { display: flex; align-items: flex-end; }
 .lineup h3 { margin-top: 28px; padding-top: 16px; border-top: 2px solid var(--black); }
@@ -105,7 +105,7 @@ dt { color: var(--text-2); font-size: 15px; }
 
 /* Lift takozu */
 .lift { display: grid; grid-template-columns: 5fr 7fr; gap: 72px; align-items: center; }
-.lift-img img { width: 260px; margin-inline: auto; }
+.lift-img img { width: 100%; border-radius: 12px; }
 .lift p { margin-top: 24px; max-width: 36em; }
 .lift ul { margin-top: 28px; max-width: 36em; }
 .lift li { border-color: var(--line); }
@@ -181,11 +181,9 @@ form .btn { justify-self: start; }
   .lineup { margin-top: 48px; gap: 48px; }
   .lineup article { display: block; }
   .p-elite .shot img { width: 92%; }
-  .p-mlink .shot img { width: 86%; }
   .p-basic .shot img { width: 72%; }
   .tmos-inner { padding-block: 72px; gap: 40px; }
   .lift, .about, .contact-inner { gap: 32px; }
-  .lift-img img { width: 170px; margin-inline: 0; }
   .contact-inner { padding-block: 72px; }
   .process { display: grid; grid-template-columns: 40px 1fr; gap: 24px; margin-top: 36px; }
   .tail-h { display: none; }
