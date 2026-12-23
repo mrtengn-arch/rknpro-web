@@ -1,4 +1,7 @@
 (() => {
+  // Form mesajlarını alan Apps Script web uygulaması (gas/Code.gs, doPost)
+  const FORM_URL = 'https://script.google.com/macros/s/AKfycbzL1d39wSrxDSGHPF1g-CSawhHjYoYyHhOZ4VLvy3xu-mEcCO12BoRID1tbq7spjjO5/exec';
+
   // Türkçe metin index.html içindedir; burada yalnızca İngilizcesi tutulur.
   const en = {
     'title': 'RKNPRO | Motorcycle displays, embedded software and product development',
@@ -85,8 +88,8 @@
     'contact.t4': 'TripMate product information',
     'contact.t5': 'Other',
     'contact.message': 'Your message',
-    'contact.submit': 'Prepare the email',
-    'contact.note': 'Your email app opens with the message already written.',
+    'contact.submit': 'Send',
+    'contact.note': 'Your message goes straight to the RKNPRO team.',
     'footer.copy': '© 2026 RKNPRO Bilişim Teknolojileri Tic. Ltd. Şti. All rights reserved.',
     'alt.elite': 'TripMate Ride Play Elite motorcycle display showing speed, tyre pressure and heading',
     'alt.day': 'TMOS day theme at 13:00',
@@ -96,24 +99,18 @@
     'alt.gpu': 'GPU.com.tr home page with search, listings and hardware tools',
     'copied': 'Copied',
     'invalid': 'Please enter your name, a valid email and a message.',
-    'opening': 'Opening your email app. If nothing happens, write to info@rknpro.com.',
     'sending': 'Sending',
     'sent': 'Your message has been sent. We will reply by email.',
-    'failed': 'The message could not be sent. Please write to info@rknpro.com.',
-    'send': 'Send',
-    'sendNote': 'Your message goes straight to the RKNPRO team.'
+    'failed': 'The message could not be sent. Please write to info@rknpro.com.'
   };
 
   const tr = {
     'title': document.title,
     'copied': 'Kopyalandı',
     'invalid': 'Lütfen adınızı, geçerli bir e-posta adresini ve mesajınızı yazın.',
-    'opening': 'E-posta uygulamanız açılıyor. Açılmazsa info@rknpro.com adresine yazın.',
     'sending': 'Gönderiliyor',
     'sent': 'Mesajınız iletildi. E-posta ile dönüş yapacağız.',
-    'failed': 'Mesaj gönderilemedi. Lütfen info@rknpro.com adresine yazın.',
-    'send': 'Gönder',
-    'sendNote': 'Mesajınız doğrudan RKNPRO ekibine ulaşır.'
+    'failed': 'Mesaj gönderilemedi. Lütfen info@rknpro.com adresine yazın.'
   };
 
   const $ = (id) => document.getElementById(id);
@@ -123,12 +120,8 @@
   texts.forEach((el) => { tr[el.dataset.i18n] = el.textContent; });
   alts.forEach((el) => { tr[el.dataset.i18nAlt] = el.alt; });
 
-  // Apps Script üzerinde yayınlanıyorsa form doğrudan gönderilir, statik sitede e-posta açılır.
+  // Sayfa Apps Script üzerinde açıldıysa google.script.run hazırdır
   const gas = window.google && window.google.script && window.google.script.run;
-  if (gas) {
-    [[tr, 'contact.submit', 'send'], [en, 'contact.submit', 'send'], [tr, 'contact.note', 'sendNote'], [en, 'contact.note', 'sendNote']]
-      .forEach(([d, to, from]) => { d[to] = d[from]; });
-  }
 
   const store = {
     get() { try { return localStorage.getItem('rknpro_lang'); } catch { return null; } },
@@ -204,7 +197,22 @@
   const form = $('contact-form');
   const status = $('form-status');
   const say = (key, error = false) => { status.textContent = t(key); status.classList.toggle('error', error); };
-  form.addEventListener('submit', (e) => {
+
+  function send(data) {
+    if (gas) {
+      return new Promise((resolve, reject) => {
+        window.google.script.run.withSuccessHandler(resolve).withFailureHandler(reject).submitContactForm(data);
+      });
+    }
+    // text/plain: Apps Script, JSON başlığının gerektirdiği CORS ön isteğini yanıtlamaz
+    return fetch(FORM_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(data)
+    }).then((res) => res.json());
+  }
+
+  form.addEventListener('submit', async (e) => {
     e.preventDefault();
     const f = form.elements;
     const v = { name: f.name.value.trim(), email: f.email.value.trim(), message: f.message.value.trim() };
@@ -213,24 +221,19 @@
     const bad = Object.keys(ok).find((k) => !ok[k]);
     if (bad) { say('invalid', true); f[bad].focus(); return; }
 
-    const topic = f.topic.selectedOptions[0].text;
-    if (gas) {
-      const btn = $('submit');
-      btn.disabled = true;
-      say('sending');
-      window.google.script.run
-        .withSuccessHandler((res) => {
-          btn.disabled = false;
-          if (res && res.ok) { form.reset(); say('sent'); } else { say('failed', true); }
-        })
-        .withFailureHandler(() => { btn.disabled = false; say('failed', true); })
-        .submitContactForm({ ...v, topic, lang });
-      return;
+    const btn = $('submit');
+    btn.disabled = true;
+    say('sending');
+    try {
+      const res = await send({ ...v, topic: f.topic.selectedOptions[0].text, lang });
+      if (!res || !res.ok) throw new Error(res && res.error);
+      form.reset();
+      say('sent');
+    } catch {
+      say('failed', true);
+    } finally {
+      btn.disabled = false;
     }
-    say('opening');
-    const subject = encodeURIComponent(`[RKNPRO Web] ${topic}: ${v.name}`);
-    const body = encodeURIComponent(`${v.name}\n${v.email}\n\n${v.message}`);
-    location.href = `mailto:info@rknpro.com?subject=${subject}&body=${body}`;
   });
 
   applyLanguage(lang);

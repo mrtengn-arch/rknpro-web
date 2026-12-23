@@ -24,7 +24,6 @@ function doGet() {
     .evaluate()
     .setTitle(CONFIG.SITE_TITLE)
     .addMetaTag('viewport', 'width=device-width, initial-scale=1.0')
-    .addMetaTag('theme-color', '#c9222a')
     .setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL);
 }
 
