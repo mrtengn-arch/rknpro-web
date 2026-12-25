@@ -1,6 +1,8 @@
 (() => {
   // Form mesajlarını alan Apps Script web uygulaması (gas/Code.gs, doPost)
   const FORM_URL = 'https://script.google.com/macros/s/AKfycbzL1d39wSrxDSGHPF1g-CSawhHjYoYyHhOZ4VLvy3xu-mEcCO12BoRID1tbq7spjjO5/exec';
+  // Cloudflare Turnstile site anahtarı (herkese açıktır). Boşsa doğrulama kutusu gösterilmez.
+  const TURNSTILE_SITE_KEY = '';
 
   // Türkçe metin index.html içindedir; burada yalnızca İngilizcesi tutulur.
   const en = {
@@ -99,6 +101,7 @@
     'alt.gpu': 'GPU.com.tr home page with search, listings and hardware tools',
     'copied': 'Copied',
     'invalid': 'Please enter your name, a valid email and a message.',
+    'verify': 'The security check has not finished. Wait a few seconds and send again. If it stays stuck, write to info@rknpro.com.',
     'sending': 'Sending',
     'sent': 'Your message has been sent. We will reply by email.',
     'failed': 'The message could not be sent. Please write to info@rknpro.com.'
@@ -108,6 +111,7 @@
     'title': document.title,
     'copied': 'Kopyalandı',
     'invalid': 'Lütfen adınızı, geçerli bir e-posta adresini ve mesajınızı yazın.',
+    'verify': 'Güvenlik doğrulaması tamamlanmadı. Birkaç saniye bekleyip yeniden gönderin. Takılı kalırsa info@rknpro.com adresine yazın.',
     'sending': 'Gönderiliyor',
     'sent': 'Mesajınız iletildi. E-posta ile dönüş yapacağız.',
     'failed': 'Mesaj gönderilemedi. Lütfen info@rknpro.com adresine yazın.'
@@ -198,6 +202,21 @@
   const status = $('form-status');
   const say = (key, error = false) => { status.textContent = t(key); status.classList.toggle('error', error); };
 
+  // Token 5 dakika geçerli ve tek kullanımlıktır; widget süresi dolunca kendisi yeniler
+  let widgetId;
+  if (TURNSTILE_SITE_KEY) {
+    window.onTurnstileLoad = () => {
+      $('turnstile').hidden = false;
+      widgetId = window.turnstile.render('#turnstile', {
+        sitekey: TURNSTILE_SITE_KEY, theme: 'light', size: 'flexible', language: lang
+      });
+    };
+    const s = document.createElement('script');
+    s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=onTurnstileLoad';
+    s.async = true;
+    document.head.append(s);
+  }
+
   function send(data) {
     if (gas) {
       return new Promise((resolve, reject) => {
@@ -221,12 +240,15 @@
     const bad = Object.keys(ok).find((k) => !ok[k]);
     if (bad) { say('invalid', true); f[bad].focus(); return; }
 
+    const token = widgetId === undefined ? '' : window.turnstile.getResponse(widgetId) || '';
+    if (TURNSTILE_SITE_KEY && !token) { say('verify', true); return; }
+
     // website: gizli tuzak alan, elapsed: sayfa açılalı geçen süre (ms); ikisini de Code.gs denetler
     const btn = $('submit');
     btn.disabled = true;
     say('sending');
     try {
-      const res = await send({ ...v, topic: f.topic.selectedOptions[0].text, lang, website: f.website.value, elapsed: Math.round(performance.now()) });
+      const res = await send({ ...v, topic: f.topic.selectedOptions[0].text, lang, website: f.website.value, elapsed: Math.round(performance.now()), token });
       if (!res || !res.ok) throw new Error(res && res.error);
       form.reset();
       say('sent');
@@ -234,6 +256,7 @@
       say('failed', true);
     } finally {
       btn.disabled = false;
+      if (widgetId !== undefined) window.turnstile.reset(widgetId);
     }
   });
 

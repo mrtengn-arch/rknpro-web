@@ -69,6 +69,44 @@ function spamReason(payload, fields) {
 }
 
 /**
+ * Cloudflare Turnstile doğrulaması. Gizli anahtar depoya yazılmaz; Apps Script'te
+ * Proje Ayarları > Komut dosyası özellikleri altında TURNSTILE_SECRET adıyla durur.
+ * Anahtar yoksa doğrulama kapalıdır.
+ */
+function passesTurnstile(token) {
+  const secret = PropertiesService.getScriptProperties().getProperty('TURNSTILE_SECRET');
+  if (!secret) return true;
+  if (typeof token !== 'string' || !token || token.length > 2048) return false;
+  try {
+    const res = UrlFetchApp.fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
+      method: 'post',
+      payload: { secret: secret, response: token },
+      muteHttpExceptions: true
+    });
+    const result = JSON.parse(res.getContentText());
+    if (!result.success) console.warn('Turnstile reddetti: ' + (result['error-codes'] || []).join(', '));
+    return result.success === true;
+  } catch (err) {
+    console.error('Turnstile doğrulanamadı:', err);
+    return false;
+  }
+}
+
+/**
+ * Editörden bir kez elle çalıştırılır: dış bağlantı iznini ister, anahtarı denetler.
+ */
+function turnstileKurulum() {
+  const secret = PropertiesService.getScriptProperties().getProperty('TURNSTILE_SECRET');
+  if (!secret) throw new Error('TURNSTILE_SECRET komut dosyası özelliği eklenmemiş.');
+  const res = UrlFetchApp.fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
+    method: 'post', payload: { secret: secret, response: 'deneme' }, muteHttpExceptions: true
+  });
+  const codes = JSON.parse(res.getContentText())['error-codes'] || [];
+  if (codes.indexOf('invalid-input-secret') !== -1) throw new Error('Gizli anahtar yanlış.');
+  console.log('Tamam: izin verildi, gizli anahtar geçerli.');
+}
+
+/**
  * Saatlik gönderim sınırı. Apps Script ziyaretçinin IP adresini vermediği için
  * sınır e-posta adresine ve toplam mesaj sayısına uygulanır.
  */
@@ -112,6 +150,7 @@ function submitContactForm(payload) {
   }
 
   const blocked = spamReason(payload, { name: name, email: email, topic: topic, message: message })
+    || (passesTurnstile(payload.token) ? '' : 'Turnstile')
     || (overLimit(email) ? 'gönderim sınırı' : '');
   if (blocked) {
     console.warn('Form engellendi: ' + blocked);
