@@ -16,7 +16,12 @@ const CONFIG = {
   // Bu betik bir Google Sheets içinden açıldıysa boş bırakabilirsiniz.
   SPREADSHEET_ID: '',
   SHEET_NAME: 'Mesajlar',
-  SITE_TITLE: 'RKNPRO | Motosiklet ekranı, gömülü yazılım ve ürün geliştirme'
+  SITE_TITLE: 'RKNPRO | Motosiklet ekranı, gömülü yazılım ve ürün geliştirme',
+  // Spam koruması
+  MIN_ELAPSED_MS: 3000,   // sayfa açıldıktan sonra bundan hızlı gönderim bot sayılır
+  MAX_PER_EMAIL_HOUR: 3,
+  MAX_TOTAL_HOUR: 20,
+  MAX_LENGTH: { name: 100, email: 150, topic: 100, message: 5000 }
 };
 
 function doGet() {
@@ -49,6 +54,44 @@ function doPost(e) {
 }
 
 /**
+ * Bot gönderimlerini ayırır. Engelleme nedenini, sorun yoksa boş metin döndürür.
+ * Form adresi herkese açık olduğu için denetim tarayıcıda değil burada yapılır.
+ */
+function spamReason(payload, fields) {
+  // Sitedeki form bu iki alanı her zaman gönderir
+  if (typeof payload.website !== 'string' || typeof payload.elapsed !== 'number') return 'eksik alan';
+  if (payload.website !== '') return 'tuzak alan dolu';
+  if (!(payload.elapsed >= CONFIG.MIN_ELAPSED_MS)) return 'çok hızlı gönderim';
+  const tooLong = Object.keys(CONFIG.MAX_LENGTH).some(function (key) {
+    return fields[key].length > CONFIG.MAX_LENGTH[key];
+  });
+  return tooLong ? 'çok uzun alan' : '';
+}
+
+/**
+ * Saatlik gönderim sınırı. Apps Script ziyaretçinin IP adresini vermediği için
+ * sınır e-posta adresine ve toplam mesaj sayısına uygulanır.
+ */
+function overLimit(email) {
+  const lock = LockService.getScriptLock();
+  if (!lock.tryLock(5000)) return true;
+  try {
+    const cache = CacheService.getScriptCache();
+    const hour = Math.floor(Date.now() / 3600000);
+    const totalKey = 'total:' + hour;
+    const emailKey = 'email:' + hour + ':' + email.toLowerCase();
+    const total = Number(cache.get(totalKey)) || 0;
+    const mine = Number(cache.get(emailKey)) || 0;
+    if (total >= CONFIG.MAX_TOTAL_HOUR || mine >= CONFIG.MAX_PER_EMAIL_HOUR) return true;
+    cache.put(totalKey, String(total + 1), 3600);
+    cache.put(emailKey, String(mine + 1), 3600);
+    return false;
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+/**
  * Form verisini doğrular, Google Sheets'e kaydeder ve e-posta bildirimi gönderir.
  * Hem google.script.run hem de doPost tarafından kullanılır.
  */
@@ -65,6 +108,18 @@ function submitContactForm(payload) {
       error: lang === 'en'
         ? 'Please enter your name, a valid email, and a message.'
         : 'Lütfen ad, geçerli e-posta ve mesaj alanlarını doldurun.'
+    };
+  }
+
+  const blocked = spamReason(payload, { name: name, email: email, topic: topic, message: message })
+    || (overLimit(email) ? 'gönderim sınırı' : '');
+  if (blocked) {
+    console.warn('Form engellendi: ' + blocked);
+    return {
+      ok: false,
+      error: lang === 'en'
+        ? 'Message could not be sent. Please email info@rknpro.com.'
+        : 'Mesaj gönderilemedi. Lütfen doğrudan info@rknpro.com adresine yazın.'
     };
   }
 

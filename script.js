@@ -221,11 +221,12 @@
     const bad = Object.keys(ok).find((k) => !ok[k]);
     if (bad) { say('invalid', true); f[bad].focus(); return; }
 
+    // website: gizli tuzak alan, elapsed: sayfa açılalı geçen süre (ms); ikisini de Code.gs denetler
     const btn = $('submit');
     btn.disabled = true;
     say('sending');
     try {
-      const res = await send({ ...v, topic: f.topic.selectedOptions[0].text, lang });
+      const res = await send({ ...v, topic: f.topic.selectedOptions[0].text, lang, website: f.website.value, elapsed: Math.round(performance.now()) });
       if (!res || !res.ok) throw new Error(res && res.error);
       form.reset();
       say('sent');

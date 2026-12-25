@@ -218,8 +218,8 @@
         </div>
         <form id="contact-form" novalidate>
           <div class="pair">
-            <div><label for="name" data-i18n="contact.name">Ad soyad</label><input type="text" id="name" name="name" autocomplete="name" required /></div>
-            <div><label for="email" data-i18n="contact.email">E-posta</label><input type="email" id="email" name="email" autocomplete="email" required /></div>
+            <div><label for="name" data-i18n="contact.name">Ad soyad</label><input type="text" id="name" name="name" autocomplete="name" maxlength="100" required /></div>
+            <div><label for="email" data-i18n="contact.email">E-posta</label><input type="email" id="email" name="email" autocomplete="email" maxlength="150" required /></div>
           </div>
           <div><label for="topic" data-i18n="contact.topic">Konu</label>
             <select id="topic" name="topic">
@@ -229,7 +229,8 @@
               <option value="tripmate" data-i18n="contact.t4">TripMate ürün bilgisi</option>
               <option value="other" data-i18n="contact.t5">Diğer</option>
             </select></div>
-          <div><label for="message" data-i18n="contact.message">Mesajınız</label><textarea id="message" name="message" rows="5" required></textarea></div>
+          <div><label for="message" data-i18n="contact.message">Mesajınız</label><textarea id="message" name="message" rows="5" maxlength="5000" required></textarea></div>
+          <div class="trap" aria-hidden="true"><label for="website">Website</label><input type="text" id="website" name="website" tabindex="-1" autocomplete="off" /></div>
           <button type="submit" class="btn btn-dark" id="submit" data-i18n="contact.submit">Gönder</button>
           <p class="note" id="form-status" role="status" data-i18n="contact.note">Mesajınız doğrudan RKNPRO ekibine ulaşır.</p>
         </form>
